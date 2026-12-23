@@ -3,6 +3,7 @@
 // Reference: Task 14.1, 14.2, 14.3
 
 import { ALL_TRACTATES, TractateInfo } from './mishnah-structure.ts';
+import { OUTBOUND_HEADERS } from './user-agent.ts';
 
 const WIKISOURCE_API = 'https://he.wikisource.org/w/api.php';
 
@@ -110,11 +111,11 @@ export async function fetchMishnaChapter(
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 15000); // 15s timeout
       
-      const response = await fetch(url, { signal: controller.signal });
+      const response = await fetch(url, { signal: controller.signal, headers: OUTBOUND_HEADERS });
       clearTimeout(timeoutId);
       
       if (!response.ok) {
-        if (response.status === 429) {
+        if (response.status === 429 && attempt < retries - 1) {
           // Rate limited - wait and retry
           const waitTime = 1000 * (attempt + 1);
           await new Promise(resolve => setTimeout(resolve, waitTime));

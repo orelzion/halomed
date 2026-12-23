@@ -2,6 +2,8 @@
 // Sefaria API integration utility
 // Reference: TDD Section 7, content-generation.md
 
+import { OUTBOUND_HEADERS } from './user-agent.ts';
+
 const SEFARIA_API_BASE = Deno.env.get('SEFARIA_API_URL') ?? 'https://www.sefaria.org/api/';
 
 export interface SefariaTextResponse {
@@ -39,7 +41,7 @@ export async function fetchText(
   
   for (let attempt = 0; attempt < retries; attempt++) {
     try {
-      const response = await fetch(url);
+      const response = await fetch(url, { headers: OUTBOUND_HEADERS });
       
       if (!response.ok) {
         // Check for rate limiting
@@ -99,7 +101,7 @@ export async function fetchCommentaries(
   
   for (let attempt = 0; attempt < retries; attempt++) {
     try {
-      const response = await fetch(url);
+      const response = await fetch(url, { headers: OUTBOUND_HEADERS });
       
       if (!response.ok) {
         // Check for rate limiting
@@ -179,7 +181,7 @@ export async function fetchCommentaryText(
   
   for (let attempt = 0; attempt < retries; attempt++) {
     try {
-      const response = await fetch(url);
+      const response = await fetch(url, { headers: OUTBOUND_HEADERS });
       
       if (!response.ok) {
         // Check for rate limiting

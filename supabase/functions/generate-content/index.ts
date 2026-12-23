@@ -198,7 +198,11 @@ Deno.serve(async (req: Request) => {
         } catch (sefariaError) {
           const errorMsg = sefariaError instanceof Error ? sefariaError.message : String(sefariaError);
           return new Response(
-            JSON.stringify({ error: `Failed to fetch text from both Wikisource and Sefaria: ${errorMsg}` }),
+            JSON.stringify({
+              error: `Failed to fetch text from both Wikisource and Sefaria. Wikisource: ${
+                wikisourceError instanceof Error ? wikisourceError.message : String(wikisourceError)
+              }. Sefaria: ${errorMsg}`,
+            }),
             { status: 500, headers: corsHeaders }
           );
         }
